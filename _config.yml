@@ -1,0 +1,16 @@
+title: "IART-SI"
+tagline: "Viện Công nghệ xanh Argon"
+description: "Viện Công nghệ xanh Argon (IART-SI): nơi khoa học đỉnh cao hòa cùng nhịp thở của tự nhiên. Nghiên cứu công nghệ Quang Sinh và vi chất thực vật."
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+# Đang chạy ở https://nguyenanh1812.github.io/iart-si/
+# Khi gắn tên miền riêng (.com): đổi url thành https://iart-si.com và baseurl thành ""
+url: "https://nguyenanh1812.github.io"
+baseurl: "/iart-si"
+permalink: /tin-tuc/:title/
+markdown: kramdown
+future: false
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, HUONG-DAN.md, .gitignore]
