@@ -1,61 +1,124 @@
-(() => {
-  const nav = document.querySelector('.nav');
-  const toggle = document.querySelector('.nav__toggle');
-  toggle?.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', open);
-  });
-  document.querySelectorAll('.nav__links a').forEach(a =>
-    a.addEventListener('click', () => nav.classList.remove('open')));
-  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+(function () {
+  var hdr = document.querySelector('.hdr');
+  var burger = document.querySelector('.burger');
+  var mnav = document.getElementById('mnav');
 
-  // Reveal khi cuộn
-  let pending = [...document.querySelectorAll('.reveal')];
-  pending.forEach((e, i) => { e.style.transitionDelay = (i % 5) * 80 + 'ms'; });
-  const check = () => {
-    const vh = innerHeight;
-    pending = pending.filter(e => {
-      const r = e.getBoundingClientRect();
-      if (r.top < vh - 40 || r.bottom <= 0) { e.classList.add('in'); return false; }
+  // Header đổi nền khi cuộn
+  function onScroll() {
+    if (hdr) hdr.classList.toggle('is-scrolled', window.scrollY > 24);
+  }
+
+  // Menu điện thoại
+  function setMenu(open) {
+    if (!burger || !mnav) return;
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Đóng menu' : 'Mở menu');
+    mnav.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+  }
+  if (burger && mnav) {
+    burger.addEventListener('click', function () { setMenu(mnav.hidden); });
+    mnav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1080) setMenu(false); });
+  }
+
+  // Hiện dần khi cuộn tới
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  function reveal() {
+    var h = window.innerHeight;
+    items = items.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < h * 0.92 && r.bottom > 0) {
+        var sibs = el.parentElement ? [].slice.call(el.parentElement.children).filter(function (c) { return c.classList.contains('reveal'); }) : [];
+        var idx = Math.max(0, sibs.indexOf(el));
+        el.style.transitionDelay = Math.min(idx, 5) * 70 + 'ms';
+        el.classList.add('in');
+        return false;
+      }
       return true;
     });
-  };
-  let raf = 0;
-  const onS = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; check(); }); };
-  addEventListener('scroll', onS, { passive: true });
-  addEventListener('resize', onS);
-  addEventListener('load', check);
-  check();
+  }
 
-  // Trường hạt ánh sáng (biophoton) trôi nhẹ ở hero
-  const cv = document.querySelector('.hero__field');
-  if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const ctx = cv.getContext('2d');
-  let w, h, dpr, pts = [];
-  const size = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { onScroll(); reveal(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', reveal);
+  window.addEventListener('load', reveal);
+  onScroll();
+  reveal();
+
+  // Hết thời gian chờ thì hiện hết, phòng khi trình duyệt không cuộn
+  setTimeout(function () { items.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('in'); }); }, 1500);
+})();
+
+// ARGON: chọn một chữ cái để mở
+(function () {
+  var items = [].slice.call(document.querySelectorAll('.argon__item'));
+  function open(el) {
+    items.forEach(function (b) {
+      var on = b === el;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  }
+  items.forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover) and (min-width: 1081px)').matches) open(b); });
+  });
+})();
+
+// Sóng ánh sáng ở hero
+(function () {
+  var cv = document.querySelector('.hero__waves');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w, h, dpr, t = 0, visible = true;
+  var lines = [
+    { c: 'rgba(217,165,55,', a: .55, amp: 46, k: 1.6, sp: .5, y: .62 },
+    { c: 'rgba(46,107,69,', a: .30, amp: 60, k: 1.1, sp: .35, y: .66 },
+    { c: 'rgba(217,165,55,', a: .28, amp: 32, k: 2.3, sp: .7, y: .7 },
+    { c: 'rgba(111,175,91,', a: .30, amp: 74, k: .8, sp: .25, y: .74 },
+    { c: 'rgba(46,107,69,', a: .16, amp: 40, k: 1.9, sp: .45, y: .58 }
+  ];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = cv.clientWidth; h = cv.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(70, w * h / 18000));
-    pts = Array.from({ length: n }, () => ({
-      x: Math.random() * w, y: Math.random() * h,
-      r: Math.random() * 2.2 + .6, v: Math.random() * .25 + .08,
-      p: Math.random() * Math.PI * 2, g: Math.random() < .6
-    }));
-  };
-  const tick = t => {
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function draw() {
     ctx.clearRect(0, 0, w, h);
-    for (const p of pts) {
-      p.y -= p.v; p.x += Math.sin(t / 2400 + p.p) * .15;
-      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-      const a = .35 + .35 * Math.sin(t / 900 + p.p);
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = p.g ? `rgba(224,168,60,${a})` : `rgba(90,168,96,${a * .8})`;
-      ctx.shadowBlur = 8; ctx.shadowColor = p.g ? 'rgba(242,194,91,.8)' : 'rgba(90,168,96,.6)';
-      ctx.fill();
-    }
-    requestAnimationFrame(tick);
-  };
-  size(); addEventListener('resize', size); requestAnimationFrame(tick);
+    lines.forEach(function (l, i) {
+      var g = ctx.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, l.c + '0)');
+      g.addColorStop(.35, l.c + l.a + ')');
+      g.addColorStop(1, l.c + (l.a * .4) + ')');
+      ctx.strokeStyle = g;
+      ctx.lineWidth = i === 0 ? 1.4 : 1;
+      ctx.beginPath();
+      for (var x = 0; x <= w; x += 6) {
+        var p = x / w;
+        var env = Math.sin(p * Math.PI);
+        var y = h * l.y + Math.sin(p * Math.PI * 2 * l.k + t * l.sp + i) * l.amp * env
+          + Math.sin(p * Math.PI * 5 + t * l.sp * 1.7) * 6 * env;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    });
+  }
+  function loop() {
+    if (visible) { t += .012; draw(); }
+    if (!reduce) requestAnimationFrame(loop);
+  }
+  size(); draw();
+  window.addEventListener('resize', function () { size(); draw(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(cv);
+  }
+  if (!reduce) requestAnimationFrame(loop);
 })();
