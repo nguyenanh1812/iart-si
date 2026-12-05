@@ -1,6 +1,3 @@
----
-layout: home
----
 <!-- HERO -->
 <section class="hero">
   <canvas class="hero__field" aria-hidden="true"></canvas>
@@ -170,8 +167,7 @@ layout: home
 </section>
 
 <!-- TIN TỨC -->
-{% assign posts = site.posts | slice: 0, 3 %}
-{% if posts.size > 0 %}
+<?php if ($latest): ?>
 <section class="section news" id="tin-tuc">
   <div class="wrap">
     <header class="sec-head news__head reveal">
@@ -179,14 +175,14 @@ layout: home
         <p class="eyebrow">Tin tức</p>
         <h2>Bài viết mới</h2>
       </div>
-      <a class="link" href="{{ '/tin-tuc/' | relative_url }}">Xem tất cả →</a>
+      <a class="link" href="<?= e(url('tin-tuc/')) ?>">Xem tất cả →</a>
     </header>
     <div class="posts">
-      {% for post in posts %}{% include post-card.html post=post %}{% endfor %}
+      <?php foreach ($latest as $p) require ROOT . '/app/theme/post-card.php'; ?>
     </div>
   </div>
 </section>
-{% endif %}
+<?php endif; ?>
 
 <!-- HỢP TÁC -->
 <section class="section" id="hop-tac">
@@ -203,13 +199,16 @@ layout: home
         <li><b>Điện thoại</b> Đang cập nhật</li>
       </ul>
     </div>
-    <form class="form reveal" onsubmit="event.preventDefault(); this.classList.add('sent');">
+    <form class="form reveal" method="post" action="<?= e(url('lien-he.php')) ?>">
+      <?= csrf_field() ?>
+      <?php if ($sent): ?><p class="form-alert ok">✓ Cảm ơn quý vị! Viện đã nhận được lời nhắn và sẽ phản hồi sớm. / Thank you, we will be in touch.</p><?php endif; ?>
+      <?php if ($err): ?><p class="form-alert err"><?= e($err) ?></p><?php endif; ?>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label>Họ và tên / Name<input required name="name" autocomplete="name"></label>
       <label>Tổ chức / Organization<input name="org" autocomplete="organization"></label>
       <label>Email<input required type="email" name="email" autocomplete="email"></label>
-      <label>Nội dung / Message<textarea name="msg" rows="4"></textarea></label>
+      <label>Nội dung / Message<textarea name="message" rows="4"></textarea></label>
       <button class="btn" type="submit">Gửi / Send</button>
-      <p class="form__ok">Cảm ơn quý vị. Viện sẽ phản hồi sớm.</p>
     </form>
   </div>
 </section>

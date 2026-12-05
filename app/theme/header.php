@@ -3,30 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title and page.layout != 'home' %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }} — {{ site.tagline }}{% endif %}</title>
-<meta name="description" content="{{ page.description | default: site.description | strip_html | strip_newlines | escape }}">
+<title><?= e(isset($page['title']) && $page['title'] ? $page['title'] . ' — ' . cfg('site_name') : cfg('site_name') . ' — ' . cfg('tagline')) ?></title>
+<?php $desc = $page['description'] ?? cfg('description'); $ogimg = !empty($page['image']) ? media($page['image']) : url(cfg('og_image', '')); ?>
+<meta name="description" content="<?= e($desc) ?>">
+<meta property="og:type" content="<?= isset($post) ? 'article' : 'website' ?>">
+<meta property="og:title" content="<?= e($page['title'] ?? cfg('site_name')) ?>">
+<meta property="og:description" content="<?= e($desc) ?>">
+<?php if ($ogimg && $ogimg !== url('')): ?><meta property="og:image" content="<?= e((isset($_SERVER['HTTP_HOST']) && !preg_match('#^https?://#', $ogimg) ? (empty($_SERVER['HTTPS']) ? 'http://' : 'https://') . $_SERVER['HTTP_HOST'] : '') . $ogimg) ?>"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+<link rel="stylesheet" href="<?= e(asset('assets/styles.css')) ?>">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="nav" id="top">
   <div class="wrap nav__in">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="IART-SI — Viện Công nghệ xanh Argon">
+    <a class="brand" href="<?= e(url('/')) ?>" aria-label="IART-SI — Viện Công nghệ xanh Argon">
       <svg class="emblem emblem--sm" viewBox="0 0 120 120" aria-hidden="true"><use href="#emblem"/></svg>
       <span><b>IART-SI</b><small>Viện Công nghệ xanh Argon</small></span>
     </a>
     <button class="nav__toggle" aria-label="Mở menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav__links">
-      <a href="{{ '/' | relative_url }}#ve-vien">Về Viện</a>
-      <a href="{{ '/' | relative_url }}#argon">ARGON</a>
-      <a href="{{ '/' | relative_url }}#nghien-cuu">Nghiên cứu</a>
-      <a href="{{ '/' | relative_url }}#tinh-cach">Tinh thần</a>
-      <a href="{{ '/tin-tuc/' | relative_url }}">Tin tức</a>
-      <a href="{{ '/' | relative_url }}#hop-tac" class="btn btn--sm">Hợp tác</a>
+      <a href="<?= e(url('/')) ?>#ve-vien">Về Viện</a>
+      <a href="<?= e(url('/')) ?>#argon">ARGON</a>
+      <a href="<?= e(url('/')) ?>#nghien-cuu">Nghiên cứu</a>
+      <a href="<?= e(url('/')) ?>#tinh-cach">Tinh thần</a>
+      <a href="<?= e(url('tin-tuc/')) ?>">Tin tức</a>
+      <a href="<?= e(url('/')) ?>#hop-tac" class="btn btn--sm">Hợp tác</a>
     </nav>
   </div>
 </header>
@@ -53,20 +58,3 @@
 </svg>
 
 <main>
-{{ content }}
-</main>
-
-<footer class="foot">
-  <div class="wrap foot__in">
-    <div class="foot__brand">
-      <svg class="emblem emblem--sm" viewBox="0 0 120 120" aria-hidden="true"><use href="#emblem"/></svg>
-      <p><b>IART-SI</b><br>Viện Công nghệ xanh Argon</p>
-    </div>
-    <p class="foot__tag">Tiên phong · Chân thành · Cân bằng · An lành</p>
-    <p>© 2026 IART-SI</p>
-  </div>
-</footer>
-
-<script src="{{ '/main.js' | relative_url }}"></script>
-</body>
-</html>
