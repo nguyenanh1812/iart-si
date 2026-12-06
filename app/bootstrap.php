@@ -97,6 +97,13 @@ function media(?string $path): string
     return preg_match('#^https?://#', $path) ? $path : url($path);
 }
 
+/** File giao diện theo cfg('theme'); giao diện phụ thiếu file nào thì dùng file của giao diện gốc */
+function theme(string $file): string
+{
+    $alt = ROOT . '/app/theme-' . preg_replace('/[^a-z0-9-]/', '', (string)cfg('theme', 'classic')) . '/' . $file;
+    return is_file($alt) ? $alt : ROOT . '/app/theme/' . $file;
+}
+
 function redirect(string $to): void
 {
     header('Location: ' . $to);
@@ -192,6 +199,14 @@ function published_posts(int $limit, int $offset = 0): array
 {
     $st = db()->prepare('SELECT * FROM posts WHERE ' . PUBLISHED_WHERE . ' ORDER BY published_at DESC, id DESC LIMIT ? OFFSET ?');
     $st->execute([$limit, $offset]);
+    return $st->fetchAll();
+}
+
+/** Bài đã đăng thuộc một mục, hoặc ($except = true) mọi bài trừ mục đó */
+function posts_by_cat(string $cat, int $limit, bool $except = false): array
+{
+    $st = db()->prepare('SELECT * FROM posts WHERE ' . PUBLISHED_WHERE . ' AND IFNULL(category, \'\') ' . ($except ? '<>' : '=') . ' ? ORDER BY published_at DESC, id DESC LIMIT ?');
+    $st->execute([$cat, $limit]);
     return $st->fetchAll();
 }
 

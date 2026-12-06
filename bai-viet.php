@@ -8,16 +8,16 @@ if (!$post) {
     http_response_code(404);
     $page = ['title' => 'Không tìm thấy bài viết'];
     $navActive = 'news';
-require ROOT . '/app/theme/header.php';
+require theme('header.php');
     echo '<section class="section page-head"><div class="wrap narrow"><h1 class="page-title">Không tìm thấy bài viết</h1><p class="empty">Bài viết không tồn tại hoặc đã bị gỡ. <a class="link" href="' . e(url('tin-tuc/')) . '">Xem các bài khác →</a></p></div></section>';
-    require ROOT . '/app/theme/footer.php';
+    require theme('footer.php');
     exit;
 }
 $prev = adjacent_post($post, 'prev');
 $next = adjacent_post($post, 'next');
 $page = ['title' => $post['title'], 'description' => post_excerpt($post, 40), 'image' => $post['cover']];
 $navActive = 'news';
-require ROOT . '/app/theme/header.php';
+require theme('header.php');
 ?>
 <article class="article">
   <header class="article__head wrap narrow">
@@ -38,4 +38,4 @@ require ROOT . '/app/theme/header.php';
     <?php if ($next): ?><a href="<?= e(post_url($next)) ?>" class="right"><small>Bài sau</small><?= e($next['title']) ?></a><?php endif; ?>
   </nav>
 </article>
-<?php require ROOT . '/app/theme/footer.php';
+<?php require theme('footer.php');

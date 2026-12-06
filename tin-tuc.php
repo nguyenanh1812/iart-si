@@ -7,7 +7,7 @@ $cur = min($pages, max(1, (int)($_GET['trang'] ?? 1)));
 $posts = published_posts($per, ($cur - 1) * $per);
 $page = ['title' => 'Tin tức', 'description' => 'Tin tức và hoạt động của ' . cfg('site_name')];
 $navActive = 'news';
-require ROOT . '/app/theme/header.php';
+require theme('header.php');
 ?>
 <section class="section page-head">
   <div class="wrap">
@@ -17,7 +17,7 @@ require ROOT . '/app/theme/header.php';
     </header>
     <?php if ($posts): ?>
       <div class="posts">
-        <?php foreach ($posts as $p) require ROOT . '/app/theme/post-card.php'; ?>
+        <?php foreach ($posts as $p) require theme('post-card.php'); ?>
       </div>
       <?php if ($pages > 1): ?>
         <nav class="pager" aria-label="Phân trang">
@@ -31,4 +31,4 @@ require ROOT . '/app/theme/header.php';
     <?php endif; ?>
   </div>
 </section>
-<?php require ROOT . '/app/theme/footer.php';
+<?php require theme('footer.php');

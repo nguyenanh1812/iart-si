@@ -16,5 +16,9 @@ return [
     // Mục form liên hệ trên trang chủ
     'contact_anchor' => 'hop-tac',
 
-    'categories'  => ['Tin Viện', 'Nghiên cứu', 'Hội thảo', 'Hợp tác', 'Đào tạo'],
+    'categories'  => ['Tin Viện', 'Thông báo', 'Nghiên cứu', 'Hội thảo', 'Hợp tác', 'Đào tạo'],
+
+    // Giao diện: 'classic' (bố cục hiện tại) hoặc 'portal' (kiểu cổng thông tin:
+    // tin tức + thông báo + lối tắt). Bài thuộc mục "Thông báo" hiện ở cột Thông báo.
+    'theme'       => getenv('SITE_THEME') ?: 'classic',
 ];
