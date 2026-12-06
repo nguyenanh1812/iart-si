@@ -59,9 +59,9 @@ $nav = [
 
 <header class="hdr" id="top">
   <div class="wrap hdr__in">
-    <a class="logo" href="<?= e(url('/')) ?>" aria-label="IART-SI — Viện Công nghệ xanh Argon — Trang chủ">
+    <a class="logo" href="<?= e(url('/')) ?>" aria-label="Viện Công nghệ xanh IART-SI — Trang chủ">
       <svg class="logo__mark" aria-hidden="true"><use href="#emblem"/></svg>
-      <span class="logo__txt"><b>IART-SI</b><small>Viện Công nghệ xanh Argon</small></span>
+      <span class="logo__txt"><b>IART-SI</b><small>Viện Công nghệ xanh</small></span>
     </a>
     <ul class="hdr__info">
       <li><svg class="ic"><use href="#i-photon"/></svg><span><b>Công nghệ Quang Sinh</b>Ánh sáng sinh học</span></li>

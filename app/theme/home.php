@@ -26,7 +26,7 @@ $research = [
     </aside>
     <div class="banner">
       <div class="banner__body">
-        <p class="banner__kicker">Viện Công nghệ xanh Argon · IART-SI</p>
+        <p class="banner__kicker">Viện Công nghệ xanh IART-SI</p>
         <h1>Nơi khoa học đỉnh cao<br>hòa cùng <em>nhịp thở của tự nhiên</em></h1>
         <p class="banner__lead">Một nguồn năng lượng sống dịu lành, chuẩn xác và tiên phong. Viện dùng công nghệ ánh sáng và năng lượng để đánh thức sức mạnh của vi chất thực vật.</p>
         <div class="banner__cta">
@@ -76,25 +76,6 @@ $research = [
           <li><svg class="ic"><use href="#i-compass"/></svg><span><b>Kẻ Tiên Phong</b>Tư duy đột phá</span></li>
           <li><svg class="ic"><use href="#i-heart"/></svg><span><b>Người Chữa Lành</b>Trái tim nhân văn</span></li>
         </ul>
-      </div>
-    </div>
-
-    <div class="argon" id="argon">
-      <p class="argon__head reveal">Ý nghĩa tên gọi <b>ARGON</b></p>
-      <div class="argon__grid">
-        <?php foreach ([
-          ['A', 'Agriculture', 'Nông nghiệp'],
-          ['R', 'Research · Renewable', 'Nghiên cứu · Tái tạo'],
-          ['G', 'Green', 'Xanh, thân thiện môi trường'],
-          ['O', 'Organic · Organization', 'Hữu cơ · Tổ chức'],
-          ['N', 'Network · Natural · Net zero', 'Mạng lưới · Tự nhiên · Phát thải ròng bằng 0'],
-        ] as [$l, $en, $vi]): ?>
-        <div class="argon__item reveal">
-          <span class="argon__l"><?= $l ?></span>
-          <b><?= e($vi) ?></b>
-          <small><?= e($en) ?></small>
-        </div>
-        <?php endforeach; ?>
       </div>
     </div>
   </div>

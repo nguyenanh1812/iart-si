@@ -16,7 +16,7 @@ $first   = $news ? array_shift($news) : null;
 $notices = posts_by_cat('Thông báo', 4);
 $home    = url('/');
 $slides = [
-    ['Viện Công nghệ xanh Argon', 'Khoa học đỉnh cao', 'Hòa cùng tự nhiên',
+    ['Viện Công nghệ xanh IART-SI', 'Khoa học đỉnh cao', 'Hòa cùng tự nhiên',
      'Nghiên cứu ánh sáng sinh học và vi chất thực vật, đưa sức mạnh của tự nhiên vào chăm sóc sức khỏe con người.',
      'Khám phá ngay', '#gioi-thieu', 'emblem'],
     ['Từ phòng nghiên cứu đến cộng đồng', 'Nâng đỡ sức khỏe', 'Mỗi gia đình Việt',
@@ -172,7 +172,7 @@ $slides = [
     <div class="panel panel--wide">
       <?php panel_head('i-book', 'Giới thiệu Viện'); ?>
       <div class="intro">
-        <figure class="intro__img" aria-hidden="true"><svg><use href="#emblem"/></svg><figcaption><b>IART-SI</b>Viện Công nghệ xanh Argon</figcaption></figure>
+        <figure class="intro__img" aria-hidden="true"><svg><use href="#emblem"/></svg><figcaption><b>IART-SI</b>Viện Công nghệ xanh</figcaption></figure>
         <div class="intro__text">
           <p class="intro__lead">Viện là người nắm giữ <b>mật mã năng lượng của tự nhiên</b>: dùng trí tuệ để khai phá khoa học, dùng trái tim nhân văn để chữa lành con người, và dùng tinh thần rộng mở để lan tỏa sắc xanh.</p>
           <p>Chúng tôi không chạy theo trào lưu bề nổi. Khi giải quyết một vấn đề, Viện không nhìn ở phần ngọn hay triệu chứng bên ngoài, mà tìm về bản chất cốt lõi: tần số, sóng và sự cân bằng năng lượng.</p>
@@ -182,20 +182,6 @@ $slides = [
             <li><svg class="ic"><use href="#i-heart"/></svg><span><b>Người Chữa Lành</b>Trái tim nhân văn</span></li>
           </ul>
         </div>
-      </div>
-      <div class="acro">
-        <p class="acro__head">Ý nghĩa tên gọi <b>ARGON</b></p>
-        <ul class="acro__row">
-          <?php foreach ([
-            ['A', 'Nông nghiệp', 'Agriculture'],
-            ['R', 'Nghiên cứu · Tái tạo', 'Research · Renewable'],
-            ['G', 'Xanh, thân thiện môi trường', 'Green'],
-            ['O', 'Hữu cơ · Tổ chức', 'Organic · Organization'],
-            ['N', 'Mạng lưới · Tự nhiên · Net zero', 'Network · Natural · Net zero'],
-          ] as [$l, $vi, $en]): ?>
-          <li><span class="acro__l"><?= $l ?></span><b><?= e($vi) ?></b><small><?= e($en) ?></small></li>
-          <?php endforeach; ?>
-        </ul>
       </div>
     </div>
   </div>

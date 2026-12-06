@@ -53,7 +53,7 @@ $newsOn = !empty($navActive) && $navActive === 'news';
 
 <div class="ptop">
   <div class="wrap ptop__in">
-    <p><svg class="ic"><use href="#i-sun"/></svg>Chào mừng quý vị đến với Cổng thông tin Viện Công nghệ xanh Argon (IART-SI)</p>
+    <p><svg class="ic"><use href="#i-sun"/></svg>Chào mừng quý vị đến với Cổng thông tin Viện Công nghệ xanh IART-SI</p>
     <nav class="ptop__links" aria-label="Liên kết nhanh">
       <a href="<?= e(url('tin-tuc/')) ?>"><svg class="ic"><use href="#i-book"/></svg>Tin tức</a>
       <a href="<?= e($home) ?>#hop-tac"><svg class="ic"><use href="#i-mail"/></svg>Liên hệ</a>
@@ -64,9 +64,9 @@ $newsOn = !empty($navActive) && $navActive === 'news';
 
 <header class="phdr" id="top">
   <div class="wrap phdr__in">
-    <a class="plogo" href="<?= e($home) ?>" aria-label="IART-SI — Viện Công nghệ xanh Argon — Trang chủ">
+    <a class="plogo" href="<?= e($home) ?>" aria-label="Viện Công nghệ xanh IART-SI — Trang chủ">
       <svg class="plogo__mark" aria-hidden="true"><use href="#emblem"/></svg>
-      <span class="plogo__txt"><small>Viện nghiên cứu IART-SI</small><b>Viện Công nghệ xanh Argon</b></span>
+      <span class="plogo__txt"><small>Cổng thông tin điện tử</small><b>Viện Công nghệ xanh IART-SI</b></span>
     </a>
     <nav class="pnav" aria-label="Menu chính">
       <a href="<?= e($home) ?>" class="<?= $isHome ? 'is-on' : '' ?>">Trang chủ</a>

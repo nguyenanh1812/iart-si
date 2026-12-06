@@ -1,8 +1,8 @@
 <?php
 return [
     'site_name'   => 'IART-SI',
-    'tagline'     => 'Viện Công nghệ xanh Argon',
-    'description' => 'Viện Công nghệ xanh Argon (IART-SI): nơi khoa học đỉnh cao hòa cùng nhịp thở của tự nhiên. Nghiên cứu công nghệ Quang Sinh và vi chất thực vật.',
+    'tagline'     => 'Viện Công nghệ xanh',
+    'description' => 'Viện Công nghệ xanh IART-SI: nơi khoa học đỉnh cao hòa cùng nhịp thở của tự nhiên. Nghiên cứu công nghệ Quang Sinh và vi chất thực vật.',
     'og_image'    => '',
     'timezone'    => 'Asia/Ho_Chi_Minh',
 

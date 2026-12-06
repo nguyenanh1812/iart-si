@@ -1,4 +1,4 @@
-# Website IART-SI (Viện Công nghệ xanh Argon)
+# Website IART-SI (Viện Công nghệ xanh IART-SI)
 
 PHP 8.1+ và SQLite, không cần tạo database riêng. Trang quản trị nằm ở `/admin`.
 

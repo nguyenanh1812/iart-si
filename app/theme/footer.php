@@ -5,7 +5,7 @@
     <div class="ftr__brand">
       <div class="ftr__logo">
         <svg class="ftr__emblem" aria-hidden="true"><use href="#emblem"/></svg>
-        <div><b>IART-SI</b><span>Viện Công nghệ xanh Argon</span></div>
+        <div><b>IART-SI</b><span>Viện Công nghệ xanh</span></div>
       </div>
       <p>Nơi khoa học đỉnh cao hòa cùng nhịp thở của tự nhiên.</p>
     </div>
@@ -32,7 +32,7 @@
   </div>
   <div class="ftr__bot">
     <div class="wrap ftr__bot-in">
-      <span>© <?= date('Y') ?> Viện Công nghệ xanh Argon (IART-SI)</span>
+      <span>© <?= date('Y') ?> Viện Công nghệ xanh IART-SI</span>
       <a href="#top" class="totop">Lên đầu trang ↑</a>
     </div>
   </div>
