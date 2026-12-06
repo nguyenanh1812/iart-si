@@ -192,14 +192,6 @@ body.portal.menu-open .ptop { display: none; }
 .three .ic { width: 30px; height: 30px; color: var(--p); }
 .three span { display: grid; font-size: 14.5px; line-height: 1.35; color: var(--ink-3); }
 .three b { font-size: 16.5px; color: var(--ink); }
-.acro { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
-.acro__head { text-align: center; font-size: 19px; font-weight: 600; margin-bottom: 18px; }
-.acro__head b { color: var(--p); letter-spacing: .12em; }
-.acro__row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-.acro__row li { display: grid; justify-items: center; text-align: center; padding: 18px 12px; border-radius: 12px; background: var(--bg); border-top: 4px solid var(--p); }
-.acro__l { font: 700 52px/1 var(--cond); color: var(--p); }
-.acro__row b { margin-top: 6px; font-size: 15.5px; line-height: 1.35; }
-.acro__row small { margin-top: 4px; font-size: 13.5px; color: var(--ink-3); }
 
 /* ---------- Giá trị + Hệ sinh thái ---------- */
 .duo2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -239,8 +231,6 @@ body.portal.menu-open .ptop { display: none; }
 }
 @media (max-width: 900px) {
   .duo2, .intro { grid-template-columns: 1fr; }
-  .acro__row { grid-template-columns: repeat(2, 1fr); }
-  .acro__row li:last-child { grid-column: 1 / -1; }
   .three { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
